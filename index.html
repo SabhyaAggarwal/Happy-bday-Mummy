@@ -219,49 +219,13 @@
         let countdownStarted = false;
         let currentCountdown = 10;
         let birthdayAudio = null;
-        let audioContext = null;
 
-        // Function to play birthday tune using Web Audio API
+        // Function to play birthday tune from mp3 file
         function playBirthdayTune() {
-            if (!audioContext) {
-                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            if (!birthdayAudio) {
+                birthdayAudio = new Audio('Navika Birthday Song  Birthday Song Navika  Happy Birthday Navika    @birthdaysongwithnames.mp3');
             }
-
-            const notes = [
-                { freq: 261.63, duration: 0.5 }, // C - Happy
-                { freq: 261.63, duration: 0.5 }, // C - birth-
-                { freq: 293.66, duration: 1 },   // D - day
-                { freq: 261.63, duration: 1 },   // C - to
-                { freq: 349.23, duration: 1 },   // F - you
-                { freq: 329.63, duration: 2 },   // E - (hold)
-                { freq: 261.63, duration: 0.5 }, // C - Happy
-                { freq: 261.63, duration: 0.5 }, // C - birth-
-                { freq: 293.66, duration: 1 },   // D - day
-                { freq: 261.63, duration: 1 },   // C - to
-                { freq: 392.00, duration: 1 },   // G - you
-                { freq: 349.23, duration: 2 },   // F - (hold)
-            ];
-
-            let currentTime = audioContext.currentTime;
-            notes.forEach(note => {
-                const oscillator = audioContext.createOscillator();
-                const gainNode = audioContext.createGain();
-                
-                oscillator.connect(gainNode);
-                gainNode.connect(audioContext.destination);
-                
-                oscillator.frequency.value = note.freq;
-                oscillator.type = 'sine';
-                
-                gainNode.gain.setValueAtTime(0, currentTime);
-                gainNode.gain.linearRampToValueAtTime(0.3, currentTime + 0.01);
-                gainNode.gain.exponentialRampToValueAtTime(0.01, currentTime + note.duration);
-                
-                oscillator.start(currentTime);
-                oscillator.stop(currentTime + note.duration);
-                
-                currentTime += note.duration;
-            });
+            birthdayAudio.play();
         }
 
         // Function to get IST time
@@ -273,12 +237,16 @@
             return istTime;
         }
 
-        // Function to format time
+        // Function to format time in 12-hour format
         function formatTime(date) {
-            const hours = String(date.getHours()).padStart(2, '0');
+            let hours = date.getHours();
             const minutes = String(date.getMinutes()).padStart(2, '0');
             const seconds = String(date.getSeconds()).padStart(2, '0');
-            return `${hours}:${minutes}:${seconds}`;
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; // the hour '0' should be '12'
+            const hoursStr = String(hours).padStart(2, '0');
+            return `${hoursStr}:${minutes}:${seconds} ${ampm}`;
         }
 
         // Function to speak text

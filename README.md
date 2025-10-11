@@ -18,6 +18,14 @@ Simply open `index.html` in a web browser. The page will:
 2. Automatically trigger countdown at 11:59:50 PM
 3. Play birthday music and show celebration message
 
+### Testing
+
+For testing purposes, open `test.html` which simulates the countdown without waiting for the actual time:
+- Starts with simulated time at 11:59:30 PM
+- Time increments every second (not synchronized with real time)
+- Countdown automatically triggers at 11:59:50 PM (after 20 seconds)
+- Perfect for testing the full countdown experience quickly
+
 ## Technical Details
 
 - Pure HTML/CSS/JavaScript (no external dependencies)

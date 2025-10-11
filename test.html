@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Navika! (Test Mode)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            position: relative;
+        }
+
+        /* Balloon border styles */
+        .balloon {
+            position: absolute;
+            width: 80px;
+            height: 100px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        /* Create multiple balloons */
+        .balloon:nth-child(1) { top: 5%; left: 5%; background: #FF6B6B; animation-delay: 0s; }
+        .balloon:nth-child(2) { top: 15%; left: 15%; background: #4ECDC4; animation-delay: 0.5s; }
+        .balloon:nth-child(3) { top: 25%; left: 10%; background: #FFE66D; animation-delay: 1s; }
+        .balloon:nth-child(4) { top: 35%; left: 5%; background: #95E1D3; animation-delay: 1.5s; }
+        .balloon:nth-child(5) { top: 45%; left: 8%; background: #F38181; animation-delay: 2s; }
+        .balloon:nth-child(6) { top: 55%; left: 10%; background: #AA96DA; animation-delay: 2.5s; }
+        .balloon:nth-child(7) { top: 65%; left: 5%; background: #FCBAD3; animation-delay: 3s; }
+        .balloon:nth-child(8) { top: 75%; left: 12%; background: #A8E6CF; animation-delay: 3.5s; }
+        .balloon:nth-child(9) { top: 85%; left: 8%; background: #FFD3B6; animation-delay: 4s; }
+
+        .balloon:nth-child(10) { top: 5%; right: 5%; background: #FFAAA5; animation-delay: 0.2s; }
+        .balloon:nth-child(11) { top: 15%; right: 15%; background: #FF8B94; animation-delay: 0.7s; }
+        .balloon:nth-child(12) { top: 25%; right: 10%; background: #A8E6CF; animation-delay: 1.2s; }
+        .balloon:nth-child(13) { top: 35%; right: 5%; background: #FFD3B6; animation-delay: 1.7s; }
+        .balloon:nth-child(14) { top: 45%; right: 8%; background: #FFAAA5; animation-delay: 2.2s; }
+        .balloon:nth-child(15) { top: 55%; right: 10%; background: #FF8B94; animation-delay: 2.7s; }
+        .balloon:nth-child(16) { top: 65%; right: 5%; background: #4ECDC4; animation-delay: 3.2s; }
+        .balloon:nth-child(17) { top: 75%; right: 12%; background: #FFE66D; animation-delay: 3.7s; }
+        .balloon:nth-child(18) { top: 85%; right: 8%; background: #95E1D3; animation-delay: 4.2s; }
+
+        .balloon:nth-child(19) { bottom: 10%; left: 30%; background: #F38181; animation-delay: 0.3s; }
+        .balloon:nth-child(20) { bottom: 10%; left: 45%; background: #AA96DA; animation-delay: 0.8s; }
+        .balloon:nth-child(21) { bottom: 10%; left: 60%; background: #FCBAD3; animation-delay: 1.3s; }
+        .balloon:nth-child(22) { bottom: 10%; right: 30%; background: #FF6B6B; animation-delay: 1.8s; }
+
+        .balloon:nth-child(23) { top: 10%; left: 30%; background: #A8E6CF; animation-delay: 0.4s; }
+        .balloon:nth-child(24) { top: 10%; left: 45%; background: #FFD3B6; animation-delay: 0.9s; }
+        .balloon:nth-child(25) { top: 10%; left: 60%; background: #FFAAA5; animation-delay: 1.4s; }
+        .balloon:nth-child(26) { top: 10%; right: 30%; background: #FF8B94; animation-delay: 1.9s; }
+
+        /* Center content */
+        .content {
+            text-align: center;
+            z-index: 100;
+            position: relative;
+        }
+
+        #clock {
+            font-size: 80px;
+            color: white;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(0,0,0,0.5);
+            font-family: 'Courier New', monospace;
+        }
+
+        #countdown {
+            font-size: 150px;
+            color: white;
+            font-weight: bold;
+            text-shadow: 0 0 30px rgba(0,0,0,0.5);
+            animation: pulse 1s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        #birthday-message {
+            font-size: 80px;
+            color: white;
+            font-weight: bold;
+            text-shadow: 0 0 30px rgba(0,0,0,0.5);
+            animation: celebration 2s ease-in-out;
+            display: none;
+        }
+
+        @keyframes celebration {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2) rotate(5deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        /* Confetti animation */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            animation: confetti-fall 3s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                top: -10%;
+                opacity: 1;
+            }
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Balloons border -->
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+
+    <!-- Center content -->
+    <div class="content">
+        <div id="clock"></div>
+        <div id="countdown" style="display: none;"></div>
+        <div id="birthday-message">HAPPY BIRTHDAY NAVIKA!</div>
+    </div>
+
+    <script>
+        const clockElement = document.getElementById('clock');
+        const countdownElement = document.getElementById('countdown');
+        const birthdayMessage = document.getElementById('birthday-message');
+        let countdownStarted = false;
+        let currentCountdown = 10;
+        let birthdayAudio = null;
+
+        // Simulated time starting at 11:59:30 PM
+        let simulatedTime = new Date();
+        simulatedTime.setHours(23, 59, 30, 0);
+
+        // Function to play birthday tune from mp3 file
+        function playBirthdayTune() {
+            if (!birthdayAudio) {
+                birthdayAudio = new Audio('Navika Birthday Song  Birthday Song Navika  Happy Birthday Navika    @birthdaysongwithnames.mp3');
+            }
+            birthdayAudio.play();
+        }
+
+        // Function to get simulated time
+        function getSimulatedTime() {
+            return new Date(simulatedTime);
+        }
+
+        // Function to format time in 12-hour format
+        function formatTime(date) {
+            let hours = date.getHours();
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            const seconds = String(date.getSeconds()).padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; // the hour '0' should be '12'
+            const hoursStr = String(hours).padStart(2, '0');
+            return `${hoursStr}:${minutes}:${seconds} ${ampm}`;
+        }
+
+        // Function to speak text
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 1.0;
+                utterance.pitch = 1.2;
+                utterance.volume = 1.0;
+                // Try to use a cheerful voice
+                const voices = speechSynthesis.getVoices();
+                const preferredVoice = voices.find(voice => 
+                    voice.name.includes('Female') || 
+                    voice.name.includes('Samantha') ||
+                    voice.name.includes('Google')
+                );
+                if (preferredVoice) {
+                    utterance.voice = preferredVoice;
+                }
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Function to create confetti
+        function createConfetti() {
+            const colors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#95E1D3', '#F38181', '#AA96DA', '#FCBAD3'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 50);
+            }
+        }
+
+        // Function to handle countdown
+        function startCountdown() {
+            if (countdownStarted) return;
+            countdownStarted = true;
+            
+            clockElement.style.display = 'none';
+            countdownElement.style.display = 'block';
+
+            const countdownInterval = setInterval(() => {
+                if (currentCountdown >= 0) {
+                    countdownElement.textContent = currentCountdown + '!';
+                    countdownElement.style.animation = 'none';
+                    setTimeout(() => {
+                        countdownElement.style.animation = 'pulse 1s ease-in-out';
+                    }, 10);
+                    
+                    speak(currentCountdown.toString());
+                    
+                    if (currentCountdown === 0) {
+                        // Play birthday tune
+                        playBirthdayTune();
+                        
+                        // Show birthday message after 1 second
+                        setTimeout(() => {
+                            countdownElement.style.display = 'none';
+                            birthdayMessage.style.display = 'block';
+                            createConfetti();
+                        }, 1000);
+                        
+                        clearInterval(countdownInterval);
+                    }
+                    
+                    currentCountdown--;
+                } else {
+                    clearInterval(countdownInterval);
+                }
+            }, 1000);
+        }
+
+        // Main clock update function
+        function updateClock() {
+            if (!countdownStarted) {
+                const currentTime = getSimulatedTime();
+                clockElement.textContent = formatTime(currentTime);
+                
+                // Check if it's 11:59:50 PM
+                const hours = currentTime.getHours();
+                const minutes = currentTime.getMinutes();
+                const seconds = currentTime.getSeconds();
+                
+                if (hours === 23 && minutes === 59 && seconds === 50) {
+                    startCountdown();
+                }
+                
+                // Increment simulated time by 1 second
+                simulatedTime.setSeconds(simulatedTime.getSeconds() + 1);
+            }
+        }
+
+        // Load voices for speech synthesis
+        if ('speechSynthesis' in window) {
+            speechSynthesis.onvoiceschanged = () => {
+                speechSynthesis.getVoices();
+            };
+        }
+
+        // Update clock every second
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>
