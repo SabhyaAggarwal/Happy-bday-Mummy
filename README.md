@@ -1,4 +1,4 @@
-# Happy Birthday Navika! 🎉
+# Happy Birthday Mummy! 🎉
 
 A special birthday page with countdown and celebrations!
 
@@ -9,7 +9,7 @@ A special birthday page with countdown and celebrations!
 - ⏳ **Automatic countdown** - Starts at 11:59:50 PM IST counting down from 10 to 0
 - 🔊 **Voice announcements** - Each countdown number is spoken aloud
 - 🎵 **Birthday music** - Happy Birthday tune plays at countdown zero
-- 🎊 **Birthday message** - "HAPPY BIRTHDAY NAVIKA!" appears with confetti animation
+- 🎊 **Birthday message** - "HAPPY BIRTHDAY MUMMY!" appears with confetti animation
 
 ## How to Use
 
